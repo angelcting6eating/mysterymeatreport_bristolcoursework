@@ -1,0 +1,129 @@
+---
+title: "phylogeny"
+author: "angela"
+date: "2026-12-02"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+#library
+```{r}
+install.packages("tidyverse")
+install.packages("ggplot2")
+library(ggplot2)
+library(ape)
+library(cluster)
+library(treesurgeon)
+library(phytools)
+library(phangorn)
+```
+
+```{r}
+aa_alignment <- read.FASTA(
+  "~/mysterymeatreport_bristolcoursework/data/processed/rpob_aligned_seq.fasta",
+  type = "aa")
+aa_alignment<-as.matrix(aa_alignment)
+```
+
+```{r}
+aa_dist <- dist.aa(
+  aa_alignment,
+  pairwise.deletion = TRUE,
+  scaled = TRUE
+)
+
+summary(aa_dist)
+
+as.matrix(aa_dist)[1:3, 1:3]
+```
+#estimating a phylogenetic tree
+```{r}
+nj_tree <- nj(aa_dist)
+plot(nj_tree, cex = 0.6, no.margin = TRUE, type="unrooted", lab4ut="axial")
+```
+#finding the root (the outgroup)
+```{r}
+nj_tree$tip.label
+#copying the tip label of Microcoleus anatoxicus
+```
+#rooting a neighbour joining phylogenetic tree
+```{r}
+OG <- which(nj_tree$tip.label == "Microcoleus anatoxicus")
+rooted_NJtree <- root_node(nj_tree, OG)
+
+plot(rooted_NJtree, cex = 0.6, no.margin = TRUE)
+```
+
+
+
+
+#Maximum likihood phylogenetic tree
+```{r}
+pdat <- phyDat(
+  read.FASTA( "~/mysterymeatreport_bristolcoursework/data/processed/rpob_aligned_seq.fasta",
+    type = "AA"),  type = "AA")
+fit <- pml(nj_tree, data = pdat, model = "WAG")
+fitWAG <- optim.pml(
+  fit,
+  rearrangement = "NNI")
+rooted_MLtree <- root_node(fitWAG$tree, OG)
+plot(rooted_MLtree, cex = 0.6, no.margin = TRUE)
+```
+
+#bootstraping maximum likihood phylogenetic tree
+```{r}
+set.seed(123)
+
+bs <- bootstrap.pml(
+  fitWAG,
+  bs = 100,
+  multicore = TRUE,
+  optNni = TRUE,
+  control = pml.control(trace = 0))
+```
+
+
+#plot the bootstrapping of ML tree
+```{r}
+rooted_MLtree <- clade_support(
+  trees = bs,
+  con = rooted_MLtree,
+  digits = 2
+)
+
+plot(
+  rooted_MLtree,
+  cex = 0.6,
+  no.margin = TRUE,
+  use.edge.length = FALSE
+)
+
+nodelabels(
+  text = rooted_MLtree$node.label,
+  col = "darkred",
+  cex = 0.6,
+  frame = "none"
+)
+```
+#Comparing neighbour-joining and maximum-likelihood trees
+```{r}
+t1 <- rooted_NJtree
+t2 <- rooted_MLtree
+
+t1$edge.length <- NULL
+t2$edge.length <- NULL
+
+obj <- cophylo(t1, t2)
+
+NJvsML<-plot(obj,link.type="curved",link.lwd=3,link.lty="solid",
+     link.col=make.transparent("blue",0.25),fsize=0.3, use.edge.lengths = F)
+```
