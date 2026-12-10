@@ -29,7 +29,7 @@ library(phangorn)
 
 ```{r}
 aa_alignment <- read.FASTA(
-  "~/mysterymeatreport_bristolcoursework/data/processed/rpob_aligned_seq.fasta",
+  "/data/processed/rpob_aligned_seq.fasta",
   type = "aa")
 aa_alignment<-as.matrix(aa_alignment)
 ```
