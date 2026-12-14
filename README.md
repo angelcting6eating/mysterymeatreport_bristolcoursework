@@ -167,15 +167,12 @@ Script: scripts/phylogeny.Rmd
 
 
 5. Reproducing the Analysis
-
 Clone the repository:
-
 git clone https://github.com/angelcting6eating/mysterymeatreport_bristolcoursework.git
-
 cd mysterymeatreport_bristolcoursework
 
 
-6. Summary of Results
+7. Summary of Results
 Five genetically distinct bacterial sequence groups were identified.
 Cluster 1, represented by an RpoB sequence closely matching Staphylococcus aureus, was detected exclusively in food outlets 01 and 02.
 Cluster one represented 60.0% and 53.3% of the sampled sequences from outlets 01 and 02, respectively. The other clusters were more widely distributed across the eight outlets.
