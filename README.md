@@ -1,6 +1,7 @@
-# mysterymeatreport_bristolcoursework
-Bristol Bacteria Meat Mystery Coursework-Coursework for Introduction to Bioinformatics (University of Bristol, MSc Bioinformatics).
-This repository contains a reproducible bioinformatics analysis pipeline of an imaginary foodborne bacterial outbreak in Bristol, where 100 unidentified bacterial protein-coding DNA sequences were collected from eight fictional food outlets. Sequences analysed in this pipeline have been trimmed and organised in a FASTA file directory. Sequences in the pipeline were analysed using multiple sequence alignment, Jukes–Cantor-corrected genetic distances, principal coordinates analysis (PCoA), Silhouette analysis, k-means clustering, open reading frame prediction, BLASTP and phylogenetic reconstruction. 
+# Mystery Meat Report- Bioinformatics pipeline 
+### Bioinformatics pipeline analysis and report for the module Introduction to Bioinformatics at the University of Bristol, MSc Bioinformatics.
+This repository contains a reproducible bioinformatics analysis pipeline for an imaginary foodborne bacterial outbreak in Bristol, in which 100 unidentified bacterial protein-coding DNA sequences were collected from eight fictional food outlets. Sequences analysed in this pipeline have been trimmed and organised in a FASTA file directory prior to analysis. 
+In this pipeline, Sequences in the pipeline were analysed using multiple sequence alignment, Jukes–Cantor-corrected genetic distances, principal coordinates analysis (PCoA), Silhouette analysis, k-means clustering, open reading frame prediction, BLASTP and phylogenetic reconstruction. 
 
 Aim:
 To identify bacterial sequence groups and their taxa, examine the distributions of bacteria within each outlet, and deduce a likely pathogen and implicated outlets with phylogenetic evidence. However, it is important to note that the detection of bacterial DNA does not directly imply pathogenicity or confirm that contaminated food caused the illness.
