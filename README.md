@@ -55,21 +55,21 @@ Pyhton dependencies:
 python3 -m pip install biopython
 
 
-Analysis workflow
-1.Data prepertation with BASH
-2. DNA sequence alignment on Phylogeny.fr
-3. Genetic distance analysis and PCoA using R
-4. K-means clustering and silhouette analysis
-6. Representative sequence selection
-7. ORF prediction and translation using Python
-8. Protein identification using BLASTP
-9. Protein alignment
-10. Neighbour-joining phylogeny
-11. Maximum-likelihood phylogeny
-12. Bootstrap analysis and tree comparison
+Analysis workflow:
+1)Data preparation with BASH
+2)DNA sequence alignment on Phylogeny.fr
+3)Genetic distance analysis and PCoA using R
+4)K-means clustering and silhouette analysis
+5)Representative sequence selection
+6)ORF prediction and translation using Python
+7)Protein identification using BLASTP
+8)Protein alignment
+9)Neighbour-joining phylogeny
+10)Maximum-likelihood phylogeny
+11)Bootstrap analysis and tree comparison
 
 Reproducing the pipeline:
-1)Data preparation with BASH
+1) Data preparation with BASH
 Raw dataset: 100 DNA sequences distributed across eight food outlet directories.
 Bash was used to combine the sequences into a single FASTA file. 
 Sequence headers were modified to preserve each sequence's outlet of origin.
@@ -87,7 +87,6 @@ Rationale: Keeping the full alignment allows sequence information to be preserve
 Using ape package to calculate Pairwise nucleotide distances.
 Both raw genetic distances and Jukes–Cantor (JC69)-corrected distances were examined. Graphs found in figures called "Comparison of Raw and JC69 Distance" could be found for said comparison.
 JC69 was used to account for the possibility of multiple nucleotide substitutions occurring at the same position.
-
 Principal coordinates analysis (PCoA) was performed on the corrected distance matrix using cmdscale().
 The first four PCoA axes accounted for approximately 94.56% of the sum of positive eigenvalues.
 PCoA results were visualised with sequences coloured by Food outlet and	inferred k-means sequence group.
@@ -111,11 +110,11 @@ Output: data/processed/representatives.fasta
 6) ORF prediction and protein translation in Python
 The five representative DNA sequences were analysed using Python and Biopython.
 The process was the following:
-1.	Generating reverse-complement sequences
-2.	Translating all six reading frames using bacterial genetic code table 11
-3.	Excluding incomplete codons
-4.	Splitting translated sequences at stop codons
-5.	Selecting the longest uninterrupted amino acid fragment
+   -	Generating reverse-complement sequences
+   -	Translating all six reading frames using bacterial genetic code table 11
+   -	Excluding incomplete codons
+   -	Splitting translated sequences at stop codons
+   -	Selecting the longest uninterrupted amino acid fragment
 Script: scripts/orf_prediction.py
 Output: data/processed/translated_proteins.fasta
 Rationale: Examining six reading frames allowed protein-coding fragments to be detected regardless of coding orientation.
@@ -125,14 +124,14 @@ However, selecting the longest stop-free fragment does not necessarily equate to
 The five predicted proteins were searched using NCBI BLASTP.
 Matches were evaluated based on	protein annotation, percentage sequence identity, query coverage, E-value and taxonomic information.
 BLAST database: non-redundant protein sequences (nr) database (accessed 30th November 2026)
-link:https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome
+link:https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome.
 All five representatives were identified as: homologues of DNA-directed RNA polymerase beta subunit (RpoB).
 Likely candidate identity of each cluster:	Staphylococcus aureus	(cluster 1), Lactiplantibacillus sp.	(cluster 2),	Brachybacterium sp.(cluster 3),	Micrococcus luteus	(cluster 4), Bifidobacterium longum	(cluster 5)
 All matches had full query coverage and an E-values of zero.
 Four homologous RpoB reference sequences were then selected for each cluster.
 Reference selection rationale: This was chosen to provide taxonomic breadth. References included closely related and more distantly related bacteria. All the references were homologous RpoB protein sequences.
 
-8) selecting an outgroup
+8) Selecting an outgroup
 A cyanobacterial RpoB sequence from Microcoleus anatoxicus was selected as the outgroup.
 Reported accession: XHM24770.1 
 The outgroup was selected because Cyanobacteria represent a bacterial lineage outside the principal ingroup lineages, Bacillota and Actinomycetota. A homologous protein was required to ensure that the outgroup could be aligned meaningfully with the ingroup sequences during phylogenetic tree reconstruction. The taxonomic rationale was informed by the bacterial tree of life described by Hug et al. (2016).
@@ -143,7 +142,7 @@ Input: data/processed/all_rpob_sequences.fasta
 Output: data/processed/rpob_aligned_seq.fasta
 Manual step: all_rpob_sequences.fasta was uploaded, and the alignment algorithm PPP was used on phylogeny.fr
 
-10)Neighbour-joining phylogeny
+10) Neighbour-joining phylogeny
 The aligned protein FASTA was imported into R using ape::read.FASTA().
 Pairwise amino acid distances were calculated.
 A neighbour-joining phylogenetic tree was reconstructed using:
@@ -159,13 +158,30 @@ The resulting tree was rooted using the same outgroup.
 Rationale: ML evaluates amino acid substitutions using an explicit evolutionary model rather than relying solely on pairwise observed differences.
 Full script available at phylogeny.rmd
 
-12)Bootstrap analysis and tree comparison
+12) Bootstrap analysis and tree comparison
 The ML tree was evaluated using 100 non-parametric bootstrap replicates.
 Bootstrap-derived clade support was mapped onto the rooted ML tree.
 The NJ and ML trees were subsequently compared using phytools::cophylo().
 Rationale: Bootstrap analysis assessed the stability of inferred clades under alignment resampling, while the NJ–ML comparison allowed relationships inferred by different reconstruction approaches to be assessed.
 Script: scripts/phylogeny.Rmd
 
+
+5. Reproducing the Analysis
+
+Clone the repository:
+
+git clone https://github.com/angelcting6eating/mysterymeatreport_bristolcoursework.git
+
+cd mysterymeatreport_bristolcoursework
+
+
+6. Summary of Results
+Five genetically distinct bacterial sequence groups were identified.
+Cluster 1, represented by an RpoB sequence closely matching Staphylococcus aureus, was detected exclusively in food outlets 01 and 02.
+Cluster one represented 60.0% and 53.3% of the sampled sequences from outlets 01 and 02, respectively. The other clusters were more widely distributed across the eight outlets.
+The ML phylogenetic tree placed all five representative proteins alongside taxonomically consistent reference sequences.
+Bootstrap support for the closest representative–reference pairings ranged from 72% to 100%. Deeper evolutionary relationships received weaker support.
+Staphylococcus aureus has the leading potential foodborne pathogen among the bacteria investigated. However, the analysis cannot establish enterotoxin production or conclude a definitive outbreak source.
 
 
 
